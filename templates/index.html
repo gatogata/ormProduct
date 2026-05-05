@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Productos{% endblock %}
+
+{% block content %}
+
+<h2>Lista de Productos</h2>
+
+<!-- BUSCADOR -->
+<form method="POST" class="search-box">
+    <input type="number" name="search_id" placeholder="Buscar por ID" required>
+    <button>Buscar</button>
+    <a href="/" class="btn-clear">Mostrar todos</a>
+</form>
+
+<table class="custom-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in products %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.name }}</td>
+            <td>${{ p.price }}</td>
+            <td>{{ p.stock }}</td>
+            <td>
+                <a href="/edit/{{ p.id }}" class="btn-edit">Editar</a>
+                <a href="/delete/{{ p.id }}" class="btn-delete">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
